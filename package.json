@@ -17,15 +17,15 @@
         "@zone-eu/wildduck": "1.55.3",
         "bcryptjs": "3.0.3",
         "gelf": "2.0.1",
-        "libmime": "5.6.4",
-        "nodemailer": "10.3.1",
+        "libmime": "5.6.5",
+        "nodemailer": "10.6.4",
         "punycode.js": "2.3.1",
         "srs.js": "0.1.0"
     },
     "devDependencies": {
         "eslint": "8.57.0",
         "eslint-config-nodemailer": "1.2.0",
-        "eslint-config-prettier": "10.1.8",
+        "eslint-config-prettier": "10.1.9",
         "grunt": "1.6.3",
         "grunt-cli": "1.5.0",
         "grunt-eslint": "24.3.0"
