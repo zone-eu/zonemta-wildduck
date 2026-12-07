@@ -307,6 +307,12 @@ module.exports.init = function (app, done) {
             },
             (err, result) => {
                 if (err) {
+                    if (err.code === 'InvalidAuthScope') {
+                        // WildDuck already logs scope rejections to GELF. Treat them as
+                        // authentication failures so ZoneMTA does not log an exception.
+                        err.responseCode = 535;
+                        err.name = 'SMTPResponse';
+                    }
                     return next(err);
                 }
 
