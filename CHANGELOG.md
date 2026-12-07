@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.33.8](https://github.com/zone-eu/zonemta-wildduck/compare/v1.33.7...v1.33.8) (2026-12-07)
+
+
+### Bug Fixes
+
+* bump deps ([#141](https://github.com/zone-eu/zonemta-wildduck/issues/141)) ([ccb9e0d](https://github.com/zone-eu/zonemta-wildduck/commit/ccb9e0dc8ff4efd0f95bcca7a663491108c1e454))
+* Fix auth log and bump deps ([#145](https://github.com/zone-eu/zonemta-wildduck/issues/145)) ([0291186](https://github.com/zone-eu/zonemta-wildduck/commit/0291186c46dba3614425c755b3216f0f712100d2))
+* ZMS-128: Add _root field log to loggelf ([#143](https://github.com/zone-eu/zonemta-wildduck/issues/143)) ([4d5b678](https://github.com/zone-eu/zonemta-wildduck/commit/4d5b67877993c79ae43783bbd5bb724dce6b379a))
+
 ## [1.33.7](https://github.com/zone-eu/zonemta-wildduck/compare/v1.33.6...v1.33.7) (2026-10-26)
 
 
