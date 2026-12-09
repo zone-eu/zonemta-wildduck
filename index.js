@@ -859,7 +859,10 @@ module.exports.init = function (app, done) {
                 return next(err);
             }
 
-            ttlcounter('wdr:' + userData._id.toString(), envelope.to.length, userData.recipients, false, (/*err, result*/) => {
+            const userId = userData._id.toString();
+            messageInfo.userId = userId;
+
+            ttlcounter('wdr:' + userId, envelope.to.length, userData.recipients, false, (/*err, result*/) => {
                 // at his point we only update the counter but do not care about the result as message is already queued for delivery
 
                 database
@@ -1241,6 +1244,7 @@ module.exports.init = function (app, done) {
                             : subject;
 
                     message._authenticated_sender = username;
+                    message._user = entry.userId;
                 }
                 break;
 
