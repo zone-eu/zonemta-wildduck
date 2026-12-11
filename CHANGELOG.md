@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.34.0](https://github.com/zone-eu/zonemta-wildduck/compare/v1.33.8...v1.34.0) (2026-12-11)
+
+
+### Features
+
+* bump deps, bump wd to 1.56.1, use new mongodb client ([#148](https://github.com/zone-eu/zonemta-wildduck/issues/148)) ([ef8cf9f](https://github.com/zone-eu/zonemta-wildduck/commit/ef8cf9f7fa21de96d27c3b11d479454f3e48ec93))
+
+
+### Bug Fixes
+
+* add _user to QUEUED log ([#146](https://github.com/zone-eu/zonemta-wildduck/issues/146)) ([2f88c1e](https://github.com/zone-eu/zonemta-wildduck/commit/2f88c1e81490b3b69a52e3f01f4b4f92eb2796b4))
+
 ## [1.33.8](https://github.com/zone-eu/zonemta-wildduck/compare/v1.33.7...v1.33.8) (2026-12-07)
 
 
