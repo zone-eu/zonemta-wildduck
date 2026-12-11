@@ -868,12 +868,9 @@ module.exports.init = function (app, done) {
                 database
                     .collection('audits')
                     .find({ user: userData._id })
-                    .toArray((err, audits) => {
-                        if (err) {
-                            // ignore
-                            audits = [];
-                        }
-
+                    .toArray()
+                    .catch(() => [])
+                    .then(audits => {
                         let now = new Date();
                         audits = audits.filter(auditData => {
                             if (auditData.start && auditData.start > now) {
@@ -1023,7 +1020,8 @@ module.exports.init = function (app, done) {
                                 );
                             }
                         });
-                    });
+                    })
+                    .catch(err => next(err));
             });
         });
     });
@@ -1485,9 +1483,9 @@ module.exports.init = function (app, done) {
             return callback(err);
         }
 
-        usersdb.collection('users').findOne(
-            query,
-            {
+        usersdb
+            .collection('users')
+            .findOne(query, {
                 projection: {
                     username: true,
                     address: true,
@@ -1502,38 +1500,30 @@ module.exports.init = function (app, done) {
                     fromWhitelist: true,
                     mtaRelay: true
                 }
-            },
-            (err, userData) => {
-                if (err) {
-                    return callback(err);
-                }
-
+            })
+            .then(async userData => {
                 if (!userData) {
                     let err = new Error('User "' + query.username + '" was not found');
                     err.responseCode = 550;
-                    err.name = 'SMTPResponse'; // do not throw
-                    return callback(err);
+                    err.name = 'SMTPResponse';
+                    throw err;
                 }
 
                 if (userData.disabled || userData.suspended) {
                     let err = new Error('User "' + query.username + '" is currently disabled');
                     err.responseCode = 550;
-                    err.name = 'SMTPResponse'; // do not throw
-                    return callback(err);
+                    err.name = 'SMTPResponse';
+                    throw err;
                 }
 
-                settingsHandler
-                    .get('const:max:recipients')
-                    .then(maxRecipients => {
-                        userData.recipients = Number(userData.recipients) || app.config.maxRecipients || maxRecipients;
+                const maxRecipients = await settingsHandler.get('const:max:recipients');
+                userData.recipients = Number(userData.recipients) || app.config.maxRecipients || maxRecipients;
+                users.set(envelope, userData);
 
-                        users.set(envelope, userData);
-
-                        return callback(null, userData);
-                    })
-                    .catch(err => callback(err));
-            }
-        );
+                return userData;
+            })
+            .then(userData => callback(null, userData))
+            .catch(err => callback(err));
     }
 
     const localDeliveryEnabled = !!(app.config.localDelivery && app.config.localDelivery.enabled);
